@@ -1,0 +1,23 @@
+# ===== STM32CubeIDE / Eclipse workspace local state =====
+.metadata/
+
+# ===== Build output directories (matched at every level) =====
+Debug/
+Release/
+
+# ===== GCC / linker build artifacts =====
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.a
+
+# ===== Backup / temp files =====
+*.bak
+*.tmp
+*~

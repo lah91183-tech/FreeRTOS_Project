@@ -92,7 +92,8 @@ int main(void)
   MX_GPIO_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-  xTaskCreate(vKeyTask, "KEY", 128, NULL, 3, NULL);
+  xTaskCreate(vKeyTask, "KEY1", 128, NULL, 3, NULL);//调用key1按键任务
+
   vTaskStartScheduler();
   /* USER CODE END 2 */
 

@@ -33,5 +33,5 @@ void KEY1_ClickerCallback(void)
 {
 	extern UART_HandleTypeDef huart1;
 	//USART1打印字符串
-	HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY1 Clicked.\r\n", strlen("KEY1 Clicked.\r\n"), HAL_MAX_DELAY);
+	HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY1 Clicked.\n", strlen("KEY1 Clicked.\n"), HAL_MAX_DELAY);
 }

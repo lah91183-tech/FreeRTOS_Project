@@ -33,7 +33,7 @@ void KEY2_ClickerCallback(void)
 {
 	extern UART_HandleTypeDef huart1;
 
-	HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY2 Clicked.\r\n", strlen("KEY2 Clicked.\r\n"), HAL_MAX_DELAY);
+	HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY2 Clicked.\n", strlen("KEY2 Clicked.\n"), HAL_MAX_DELAY);
 }
 
 

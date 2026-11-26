@@ -32,7 +32,7 @@ void Key3_Scan(void)
 void KEY3_ClickerCallback(void)
 {
 	extern UART_HandleTypeDef huart1;
-
-	HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY3 Clicked.\r\n", strlen("KEY3 Clicked.\r\n"), HAL_MAX_DELAY);
+	//USART1打印字符串
+	HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY3 Clicked.\n", strlen("KEY3 Clicked.\n"), HAL_MAX_DELAY);
 }
 

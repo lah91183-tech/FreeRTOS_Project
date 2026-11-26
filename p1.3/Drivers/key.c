@@ -26,9 +26,6 @@ void Key_Scan(KeyHandle_TypeDef *Handle)
 	{
 		Handle->ClickedCallback();
 
-		extern UART_HandleTypeDef huart1;
-		//USART1打印字符串
-		HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY1 Clicked.\r\n", strlen("KEY1 Clicked.\r\n"), HAL_MAX_DELAY);
 	}
 
 	Handle->Previous = Handle->Current;

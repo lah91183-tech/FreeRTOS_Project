@@ -32,6 +32,7 @@ typedef struct
 {
 	GPIO_TypeDef *GPIOx;
 	uint16_t GPIO_Pin;
+	uint32_t Counter;
 }BlinkInfo_t;
 /* USER CODE END PTD */
 
@@ -53,8 +54,8 @@ UART_HandleTypeDef huart1;
 TimerHandle_t xTimer1;
 TimerHandle_t xTimer2;
 //TimerHandle_t xTimer3;
-BlinkInfo_t led1BlinkInfo = {LED1_GPIO_Port, LED1_Pin};
-BlinkInfo_t led3BlinkInfo = {LED3_GPIO_Port, LED3_Pin};
+BlinkInfo_t led1BlinkInfo = {LED1_GPIO_Port, LED1_Pin, 0};
+BlinkInfo_t led3BlinkInfo = {LED3_GPIO_Port, LED3_Pin, 0};
 
 
 /* USER CODE END PV */
@@ -90,7 +91,12 @@ static void TimerCallback(TimerHandle_t xTimer)
 {
 	BlinkInfo_t *blinkInfo = pvTimerGetTimerID(xTimer);
 
-	HAL_GPIO_TogglePin(blinkInfo->GPIOx, blinkInfo->GPIO_Pin);
+	if(blinkInfo->Counter % 10 <8)
+	{
+		HAL_GPIO_TogglePin(blinkInfo->GPIOx, blinkInfo->GPIO_Pin);
+	}
+
+	blinkInfo->Counter ++;
 }
 /* USER CODE END 0 */
 
@@ -127,7 +133,7 @@ int main(void)
   // xPortGetFreeHeapSize();
   /* USER CODE BEGIN 2 */
   xTimer1 = xTimerCreate("timer1", pdMS_TO_TICKS(100), pdTRUE, &led1BlinkInfo, TimerCallback);
-  xTimer2 = xTimerCreate("timer2", pdMS_TO_TICKS(1000), pdTRUE, &led1BlinkInfo, TimerCallback);
+  xTimer2 = xTimerCreate("timer2", pdMS_TO_TICKS(1000), pdTRUE, &led3BlinkInfo, TimerCallback);
 //  xTimer3 = xTimerCreate("timer3", pdMS_TO_TICKS(300), pdFALSE, NULL, Timer3Callback);
   xTimerStart(xTimer1, portMAX_DELAY);
   xTimerStart(xTimer2, portMAX_DELAY);

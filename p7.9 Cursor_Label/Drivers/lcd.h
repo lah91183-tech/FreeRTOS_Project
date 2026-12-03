@@ -15,7 +15,7 @@
 #endif
 
 /* 如果屏幕颜色不对，请使用此宏定义 */
-#define INVERT_SCREEN_COLOR
+//#define INVERT_SCREEN_COLOR
 
 #ifdef INVERT_SCREEN_COLOR
 #define lcd_init(Init) lcd_generic_init(Init, FP, 1)

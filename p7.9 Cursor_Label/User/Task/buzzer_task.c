@@ -31,5 +31,5 @@ void vBuzzerTask(void *pvParameters)
 
 void Buzzer_Beep(void)
 {
-	xSemaphoreGive(xBuzzerSemphr);
+	//xSemaphoreGive(xBuzzerSemphr);
 }
